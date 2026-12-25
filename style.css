@@ -1,0 +1,316 @@
+/* ========== ۱. فونت، رنگ‌ها و تنظیمات عمومی ========== */
+@font-face {
+  font-family: Vazirmatn;
+  src: url("fonts/Vazirmatn-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Vazirmatn;
+  src: url("fonts/Vazirmatn-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+:root {
+  --cream: #f8f6ef;
+  --white: #fffdf9;
+  --pastel-blue: #dce9ec;
+  --pastel-yellow: #f3e7ad;
+  --pastel-pink: #eeddd1;
+  --navy: #253b4c;
+  --muted: #64737a;
+  --gold: #c4a24e;
+  --line: #e1e2d9;
+  --radius: 18px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--navy);
+  font: 400 16px/1.9 Vazirmatn, Tahoma, sans-serif;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; }
+button, summary { cursor: pointer; }
+h1, h2, h3, p, figure { margin: 0; }
+h1, h2, h3 { line-height: 1.5; font-weight: 700; }
+h1 { font-size: clamp(42px, 5vw, 75px); letter-spacing: -2px; }
+h2 { font-size: clamp(28px, 3vw, 40px); letter-spacing: -1px; }
+h3 { font-size: 19px; }
+p { color: var(--muted); }
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+.container { width: min(1180px, calc(100% - 64px)); margin: 0 auto; }
+.section { padding: 82px 0; }
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #647078;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.gold-dot { width: 9px; height: 9px; background: var(--gold); border-radius: 50%; display: inline-block; flex-shrink: 0; }
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 12px 24px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background .25s ease, color .25s ease, transform .25s ease, border-color .25s ease;
+}
+.button:hover { transform: translateY(-2px); }
+.button-primary { background: var(--navy); color: #fffdf7; border-color: var(--navy); }
+.button-primary:hover { background: #455e6e; border-color: #455e6e; }
+.button-outline { border-color: #a9b5b8; color: var(--navy); background: transparent; }
+.button-outline:hover, .button-outline.active { background: var(--navy); color: white; border-color: var(--navy); }
+.text-link { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; transition: color .25s ease; }
+.text-link:hover { color: #96731f; }
+
+/* ========== ۲. سربرگ؛ چیدمان Flexbox ========== */
+.site-header { border-bottom: 1px solid var(--line); background: var(--cream); }
+.header-inner { min-height: 85px; display: flex; justify-content: space-between; align-items: center; gap: 28px; }
+.brand { display: inline-flex; align-items: center; gap: 11px; font-size: 17px; font-weight: 700; line-height: 1.45; flex-shrink: 0; }
+.brand-icon { display: flex; align-items: center; justify-content: center; width: 43px; height: 43px; flex-shrink: 0; border-radius: 50%; background: var(--pastel-yellow); color: var(--navy); font-size: 23px; }
+.brand small { display: block; font-size: 9px; font-weight: 400; letter-spacing: 0; direction: rtl; margin-top: 4px; }
+.main-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px; }
+.main-nav a { position: relative; font-size: 14px; color: #55666c; padding: 27px 0 24px; transition: color .25s ease; }
+.main-nav a::after { content: ""; height: 2px; width: 0; background: var(--gold); position: absolute; bottom: 17px; right: 0; transition: width .25s ease; }
+.main-nav a:hover, .main-nav a.active { color: var(--navy); font-weight: 700; }
+.main-nav a:hover::after, .main-nav a.active::after { width: 100%; }
+.header-button { padding: 10px 15px; font-size: 13px; }
+
+/* ========== ۳. تصویر شاخص (Hero) ========== */
+.hero { padding: 54px 0 64px; background: var(--cream); }
+.hero-inner { display: flex; align-items: center; gap: 56px; }
+.hero-copy { flex: 0 0 39%; }
+.hero-copy h1 { font-size: clamp(46px, 5.2vw, 76px); line-height: 1.55; margin: 12px 0 14px; }
+.hero-copy h1 span { color: #987b38; }
+.hero-description { font-size: 17px; max-width: 400px; margin-bottom: 30px; }
+.button-group { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; }
+.hero-art { position: relative; flex: 1; min-width: 0; overflow: hidden; border-radius: 140px 14px 14px 14px; background: var(--pastel-blue); box-shadow: 0 12px 34px rgba(37,59,76,.10); }
+.hero-art img { width: 100%; height: 500px; object-fit: cover; object-position: center; }
+.hero-art figcaption { display: flex; justify-content: space-between; gap: 10px; padding: 12px 20px; background: var(--navy); color: white; font-size: 12px; }
+.hero-art figcaption span:first-child { font-weight: 700; }
+
+/* ========== ۴. معرفی هنرمند ========== */
+.about { background: var(--white); }
+.about-inner { display: flex; align-items: center; gap: 86px; }
+.portrait-frame { flex: 0 0 32%; padding: 13px 13px 9px; background: #e7e2d5; border-radius: 150px 150px 8px 8px; overflow: hidden; }
+.portrait-frame img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 140px 140px 4px 4px; }
+.portrait-frame figcaption { text-align: center; font-size: 12px; color: var(--muted); padding-top: 8px; }
+.about-copy { flex: 1; }
+.about-copy h2 { margin-bottom: 17px; }
+.about-copy > p:not(.eyebrow) { margin-top: 12px; }
+.life-facts { margin-top: 28px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; padding-top: 23px; }
+.life-facts > div { flex: 1; display: flex; flex-direction: column; }
+.life-facts strong { font-size: 27px; color: #997c39; line-height: 1.5; }
+.life-facts span { font-size: 13px; color: var(--muted); }
+
+/* ========== ۵. گالری آثار (Flexbox) ========== */
+.gallery-section { background: #edf2f2; }
+.section-heading { margin-bottom: 30px; }
+.section-heading h2 { margin-bottom: 8px; }
+.section-heading > p:not(.eyebrow) { margin-top: 10px; }
+.heading-inline { display: flex; justify-content: space-between; gap: 20px; align-items: flex-end; }
+.heading-inline .text-link { padding-bottom: 8px; flex-shrink: 0; }
+.centered { text-align: center; }
+.centered .eyebrow { justify-content: center; }
+.centered > p:not(.eyebrow) { max-width: 650px; margin: 10px auto 0; }
+.gallery-grid { display: flex; gap: 20px; flex-wrap: wrap; }
+.art-card { flex: 1 1 calc((100% - 60px)/4); min-width: 0; border: 1px solid #dfe6e4; background: var(--white); border-radius: 12px; overflow: hidden; transition: box-shadow .25s ease, transform .25s ease; }
+.art-card:hover { transform: translateY(-5px); box-shadow: 0 10px 23px rgba(37,59,76,.10); }
+.art-card > img { width: 100%; height: 255px; object-fit: cover; }
+.art-info { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 16px; }
+.art-info h3 { font-size: 17px; }
+.art-info span { font-size: 12px; color: var(--muted); }
+.art-info i { font-size: 13px; color: #59717e; }
+
+/* ========== ۶. کارت خدمات (Flexbox) ========== */
+.services { background: var(--cream); }
+.service-grid { display: flex; gap: 22px; flex-wrap: wrap; }
+.service-card { flex: 1 1 calc((100% - 44px)/3); display: flex; flex-direction: column; padding: 27px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+.service-card:hover { transform: translateY(-5px); border-color: #c8b47e; box-shadow: 0 10px 25px rgba(37,59,76,.08); }
+.service-icon { display: flex; align-items: center; justify-content: center; width: 58px; height: 58px; border-radius: 16px; font-size: 24px; margin-bottom: 18px; }
+.pastel-blue { background: var(--pastel-blue); }
+.pastel-yellow { background: var(--pastel-yellow); }
+.pastel-pink { background: var(--pastel-pink); }
+.service-card p { margin: 10px 0 22px; font-size: 14px; flex: 1; }
+.service-bottom { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding-top: 18px; border-top: 1px solid var(--line); align-items: center; font-size: 13px; }
+.service-bottom span:first-child { color: var(--muted); }
+.service-bottom span:last-child { font-weight: 700; }
+.service-bottom i { margin-right: 5px; }
+
+/* ========== ۷. مجله و بازخوردها ========== */
+.journal { background: var(--white); }
+.blog-grid, .testimonial-grid { display: flex; gap: 24px; flex-wrap: wrap; }
+.blog-card { flex: 1 1 calc((100% - 24px)/2); background: var(--cream); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+.blog-card > img { width: 100%; height: 210px; object-fit: cover; }
+.blog-content { padding: 24px; }
+.blog-content p { font-size: 14px; margin: 9px 0; }
+.blog-content details { margin-top: 14px; }
+.blog-content summary { font-size: 14px; font-weight: 700; color: #506b7b; }
+.testimonials { background: #f6f0dc; }
+.testimonial-card { flex: 1 1 calc((100% - 24px)/2); background: var(--white); padding: 27px; border-radius: var(--radius); border: 1px solid #e8dfc7; }
+.quote-icon { color: #b89a48; font-size: 22px; }
+.testimonial-card p { margin: 13px 0; font-size: 15px; }
+.testimonial-card strong { font-size: 13px; }
+
+/* ========== ۸. FAQ و فوتر ========== */
+.faq { background: var(--white); }
+.faq-inner { display: flex; gap: 65px; align-items: flex-start; }
+.faq-inner > div:first-child { flex: 0 0 31%; }
+.faq-inner > div:first-child p:not(.eyebrow) { margin-top: 10px; }
+.faq-list { flex: 1; }
+.faq-list details { border-bottom: 1px solid var(--line); padding: 16px 0; }
+.faq-list details:first-child { padding-top: 6px; }
+.faq-list summary { display: flex; justify-content: space-between; align-items: center; gap: 14px; font-weight: 700; list-style: none; }
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after { content: "+"; color: #9d813c; font-size: 23px; line-height: 1; }
+.faq-list details[open] summary::after { content: "−"; }
+.faq-list details p { margin-top: 10px; font-size: 14px; }
+.site-footer { background: var(--navy); color: #fffdf7; padding: 52px 0 0; }
+.footer-grid { display: flex; gap: 35px; justify-content: space-between; flex-wrap: wrap; padding-bottom: 32px; }
+.footer-grid > div { flex: 1 1 150px; }
+.footer-grid > .footer-about { flex: 1.4 1 230px; }
+.footer-grid h3 { font-size: 15px; margin-bottom: 14px; }
+.footer-grid p, .footer-grid > div > a:not(.brand) { color: #d4dfe2; font-size: 13px; margin-bottom: 9px; display: block; }
+.footer-about p { margin-top: 17px; }
+.footer-grid > div > a:not(.brand):hover { color: var(--pastel-yellow); }
+.footer-grid p i { color: var(--pastel-yellow); margin-left: 5px; }
+.footer-bottom { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; color: #cbd6da; padding: 20px 0; font-size: 12px; border-top: 1px solid #506470; }
+.footer-bottom a:hover { color: var(--pastel-yellow); }
+.social-links { display: flex; gap: 10px; margin-top: 12px; }
+.social-links a { width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; border: 1px solid #79919c; border-radius: 50%; transition: background .25s ease, color .25s ease; }
+.social-links a:hover { background: var(--pastel-yellow); color: var(--navy); }
+
+/* ========== ۹. صفحات داخلی گالری و رزرو ========== */
+.page-intro { background: var(--pastel-blue); padding: 40px 0 48px; }
+.page-intro h1 { font-size: clamp(35px, 5vw, 52px); margin: 12px 0 7px; }
+.breadcrumb, .breadcrumb-separator { font-size: 13px; color: #516975; }
+.breadcrumb:hover { text-decoration: underline; }
+.breadcrumb i { margin-left: 5px; }
+.artwork-list { display: flex; flex-direction: column; gap: 28px; }
+.artwork-detail { display: flex; align-items: center; gap: 32px; background: var(--white); padding: 20px; border-radius: var(--radius); border: 1px solid var(--line); scroll-margin-top: 20px; }
+.artwork-detail > a { flex: 0 0 36%; }
+.artwork-detail img { width: 100%; height: 300px; object-fit: contain; background: #ede9de; border-radius: 10px; }
+.artwork-detail > div { flex: 1; }
+.artwork-detail h2 { font-size: 30px; margin-bottom: 10px; }
+.artwork-meta { display: block; margin-top: 18px; color: #7d693b; font-size: 13px; }
+.booking-banner { background: var(--pastel-yellow); padding: 38px 0; }
+.banner-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.banner-inner h2 { font-size: 28px; }
+.banner-inner p { margin-top: 8px; }
+.compact-footer { padding-top: 0; }
+.compact-footer .footer-bottom { border-top: none; }
+.booking-section { padding-top: 48px; }
+.booking-layout { display: flex; align-items: flex-start; gap: 30px; }
+.booking-form { flex: 1; min-width: 0; padding: 32px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+.booking-form h2 { font-size: 28px; }
+.form-note { font-size: 13px; margin: 8px 0 24px; }
+.form-grid { display: flex; flex-wrap: wrap; gap: 18px; }
+.field { display: flex; flex-direction: column; gap: 7px; flex: 1 1 calc((100% - 18px)/2); min-width: 0; }
+.field.full { flex-basis: 100%; }
+.field label { font-size: 14px; font-weight: 700; }
+.field label span { color: #9b653b; }
+.field input, .field select, .field textarea { border: 1px solid #d4dad6; padding: 12px 14px; border-radius: 8px; background: #f9f8f3; color: var(--navy); width: 100%; min-width: 0; outline: none; font-size: 14px; transition: border-color .2s ease, box-shadow .2s ease; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: #9aabaf; box-shadow: 0 0 0 3px var(--pastel-blue); }
+.field textarea { resize: vertical; }
+.submit-button { width: 100%; margin-top: 26px; }
+.booking-aside { flex: 0 0 32%; background: var(--pastel-blue); border-radius: var(--radius); overflow: hidden; }
+.booking-aside img { width: 100%; height: 240px; object-fit: cover; }
+.booking-aside > div { padding: 24px; }
+.booking-aside h2 { font-size: 25px; margin-bottom: 12px; }
+.booking-aside p { font-size: 14px; }
+.booking-aside ul { list-style: none; padding: 0; margin: 19px 0 0; }
+.booking-aside li { margin: 9px 0; font-size: 13px; }
+.booking-aside i { color: #577b70; margin-left: 6px; }
+.confirmation-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; background: var(--pastel-blue); }
+.confirmation-card { max-width: 550px; width: 100%; background: var(--white); border-radius: var(--radius); padding: 48px 35px; text-align: center; border: 1px solid var(--line); }
+.confirm-icon { display: inline-flex; justify-content: center; align-items: center; width: 65px; height: 65px; border-radius: 50%; background: var(--pastel-yellow); font-size: 25px; }
+.confirmation-card h1 { font-size: 32px; margin: 19px 0 12px; }
+.confirmation-card p { margin-bottom: 25px; }
+
+/* ========== ۱۰. Responsive طراحی تبلت و موبایل ========== */
+@media (max-width: 1050px) {
+  .header-inner { gap: 15px; }
+  .main-nav { gap: 14px; }
+  .main-nav a { font-size: 13px; }
+  .hero-inner { gap: 32px; }
+  .hero-art img { height: 435px; }
+  .about-inner { gap: 48px; }
+  .art-card > img { height: 220px; }
+}
+@media (max-width: 850px) {
+  .container { width: calc(100% - 40px); }
+  .section { padding: 58px 0; }
+  .header-inner { flex-wrap: wrap; padding: 14px 0; }
+  .main-nav { order: 3; width: 100%; justify-content: center; gap: 14px 20px; border-top: 1px solid var(--line); }
+  .main-nav a { padding: 14px 0 5px; }
+  .main-nav a::after { bottom: 0; }
+  .hero-inner { gap: 24px; }
+  .hero-copy { flex-basis: 44%; }
+  .hero-art img { height: 350px; }
+  .hero-art { border-top-left-radius: 80px; }
+  .hero-description { font-size: 15px; }
+  .art-card { flex-basis: calc((100% - 20px)/2); }
+  .service-card { flex-basis: 100%; }
+  .life-facts strong { font-size: 23px; }
+  .faq-inner { gap: 30px; }
+  .booking-layout { flex-direction: column; }
+  .booking-form, .booking-aside { width: 100%; }
+  .booking-aside { display: flex; align-items: center; }
+  .booking-aside img { width: 45%; height: 230px; }
+}
+@media (max-width: 600px) {
+  .container { width: calc(100% - 32px); }
+  .section { padding: 44px 0; }
+  .hero { padding: 32px 0 42px; }
+  .hero-inner, .about-inner, .faq-inner, .banner-inner { flex-direction: column; align-items: stretch; gap: 26px; }
+  .hero-copy { text-align: right; }
+  .hero-copy h1 { font-size: 49px; }
+  .hero-art img { height: 285px; }
+  .hero-art { border-top-left-radius: 70px; }
+  .hero-art figcaption { padding: 10px 13px; font-size: 11px; }
+  .brand { font-size: 14px; gap: 8px; }
+  .brand-icon { width: 37px; height: 37px; font-size: 19px; }
+  .brand small { font-size: 8px; letter-spacing: 0; }
+  .header-button { padding: 9px 10px; font-size: 11px; gap: 5px; }
+  .main-nav { gap: 8px 14px; }
+  .main-nav a { font-size: 12px; }
+  .portrait-frame { width: min(280px, 80%); align-self: center; }
+  .life-facts { gap: 8px; }
+  .life-facts span { font-size: 11px; }
+  .heading-inline { align-items: flex-start; flex-direction: column; gap: 5px; }
+  .gallery-grid { gap: 12px; }
+  .art-card { flex-basis: calc((100% - 12px)/2); }
+  .art-card > img { height: 150px; }
+  .art-info { padding: 10px; }
+  .art-info h3 { font-size: 14px; }
+  .art-info span { font-size: 11px; }
+  .art-info i { display: none; }
+  .blog-card, .testimonial-card { flex-basis: 100%; }
+  .artwork-detail { flex-direction: column; align-items: stretch; padding: 16px; gap: 20px; }
+  .artwork-detail img { height: 260px; }
+  .artwork-detail h2 { font-size: 25px; }
+  .booking-form { padding: 20px; }
+  .field { flex-basis: 100%; }
+  .booking-aside { display: block; }
+  .booking-aside img { width: 100%; }
+  .footer-grid { gap: 24px; }
+  .footer-grid > div { flex-basis: 120px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}

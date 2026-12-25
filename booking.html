@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>رزرو تجربه | خانه هنر ون‌گوگ</title>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="stylesheet" href="icons/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-icon"><i class="fa-solid fa-sun"></i></span><span>خانه هنر ون‌گوگ<small>گالری و تجربه‌های هنری</small></span></a>
+      <nav class="main-nav" aria-label="منوی اصلی"><a href="index.html">خانه</a><a href="index.html#about">زندگی ون‌گوگ</a><a href="gallery.html">گالری آثار</a><a href="index.html#services">تجربه‌های هنری</a><a href="index.html#blog">مجله هنر</a></nav>
+      <a class="button button-outline header-button active" href="booking.html" aria-current="page">رزرو تجربه <i class="fa-solid fa-arrow-left"></i></a>
+    </div>
+  </header>
+  <main>
+    <section class="page-intro">
+      <div class="container">
+        <a class="breadcrumb" href="index.html"><i class="fa-solid fa-house"></i> خانه</a><span class="breadcrumb-separator"> / رزرو</span>
+        <h1>رزرو تجربه هنری</h1>
+        <p>خدمت مورد علاقه خود را انتخاب کنید و فرم رزرو را تکمیل کنید.</p>
+      </div>
+    </section>
+    <section class="section booking-section">
+      <div class="container booking-layout">
+        <!-- فرم صرفاً نمایشی است. نام‌گذاری فیلدها برای ارسال داده عمداً حذف شده است؛
+             در این پروژه بدون سرور، هیچ اطلاعات شخصی ارسال یا ذخیره نمی‌شود. -->
+        <form class="booking-form" action="confirmation.html" method="get">
+          <h2>اطلاعات رزرو</h2>
+          <p class="form-note">فیلدهای ستاره‌دار اجباری‌اند. این فرم برای نمایش پروژه است؛ لطفاً اطلاعات واقعی وارد نکنید.</p>
+          <div class="form-grid">
+            <div class="field"><label for="fullname">نام و نام خانوادگی <span>*</span></label><input id="fullname" type="text" placeholder="نام و نام خانوادگی نمونه" required></div>
+            <div class="field"><label for="phone">شماره تماس <span>*</span></label><input id="phone" type="tel" dir="ltr" placeholder="09120000000" required></div>
+            <div class="field full"><label for="email">ایمیل <span>*</span></label><input id="email" type="email" dir="ltr" placeholder="name@example.com" required></div>
+            <div class="field full"><label for="service">انتخاب تجربه هنری <span>*</span></label><select id="service" required><option value="" selected disabled>یک خدمت انتخاب کنید</option><option value="gallery">تور مجازی گالری (۴۵ دقیقه)</option><option value="painting">کارگاه نقاشی (۹۰ دقیقه)</option><option value="art-history">جلسه شناخت هنر (۶۰ دقیقه)</option></select></div>
+            <div class="field"><label for="specialist">راهنما / مربی</label><select id="specialist"><option value="">بدون ترجیح</option><option value="guide">راهنمای گالری</option><option value="teacher">مربی نقاشی</option></select></div>
+            <div class="field"><label for="date">تاریخ <span>*</span></label><input id="date" type="date" required></div>
+            <div class="field full"><label for="time">ساعت <span>*</span></label><select id="time" required><option value="" selected disabled>انتخاب ساعت</option><option value="10:00">۱۰:۰۰</option><option value="12:00">۱۲:۰۰</option><option value="14:00">۱۴:۰۰</option><option value="16:00">۱۶:۰۰</option></select></div>
+            <div class="field full"><label for="message">توضیحات تکمیلی</label><textarea id="message" rows="4" placeholder="اگر نکته‌ای درباره تجربه مورد علاقه خود دارید، بنویسید."></textarea></div>
+          </div>
+          <button class="button button-primary submit-button" type="submit">ثبت درخواست رزرو <i class="fa-solid fa-arrow-left"></i></button>
+        </form>
+        <aside class="booking-aside">
+          <img src="images/almond-blossom.jpg" alt="شاخه‌های شکوفه بادام">
+          <div><h2>یک قرار با هنر</h2><p>برای بازدید مجازی و تمرین خلاقیت، یکی از تجربه‌های هنری پیشنهادی را انتخاب کنید.</p><ul><li><i class="fa-solid fa-check"></i> مناسب برای سطح مبتدی</li><li><i class="fa-solid fa-check"></i> تجربه آموزشی مفهومی</li><li><i class="fa-solid fa-check"></i> بدون پرداخت یا رزرو واقعی</li></ul></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer compact-footer"><div class="container footer-bottom"><span>خانه هنر ون‌گوگ · پروژه آموزشی</span><a href="index.html">بازگشت به خانه</a><a href="index.html#faq">پرسش‌های متداول</a></div></footer>
+</body>
+</html>
